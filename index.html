@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarpaTea | Смак Карпатських Гір</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #fcfcf9; color: #333; line-height: 1.6; }
+        
+        /* Nav */
+        nav { background: #fff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+        nav .logo-nav { font-size: 1.5rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; text-decoration: none; color: #333; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul a { text-decoration: none; color: #333; text-transform: uppercase; font-size: 0.8rem; font-weight: 400; transition: 0.3s; }
+        nav ul a:hover { color: #8a9c7d; }
+
+        /* Hero */
+        header { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero-bg.png') no-repeat center center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;
+            padding-top: 80px; /* offset for nav */
+        }
+        .hero .logo { font-size: 3.5rem; letter-spacing: 6px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .hero .tagline { font-size: 1.3rem; font-weight: 300; margin-bottom: 30px; }
+
+        .btn { 
+            padding: 15px 40px; border: 2px solid white; background: transparent; color: white; 
+            text-decoration: none; text-transform: uppercase; font-weight: 700; transition: 0.3s; cursor: pointer;
+        }
+        .btn:hover { background: white; color: #333; }
+
+        /* General Section */
+        .section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .section h2 { font-size: 2.2rem; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 3px; position: relative; display: inline-block; }
+        .section h2::after { content: ''; display: block; width: 60px; height: 2px; background: #8a9c7d; margin: 15px auto 0; }
+        .sub-title { font-size: 1.1rem; font-weight: 300; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto; color: #666; }
+
+        /* Grid Products */
+        .grid-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px; }
+        .product-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.03); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .product-card img { width: 100%; height: auto; display: block; }
+        .product-details { padding: 25px; text-align: left; }
+        .product-details h3 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; color: #333; }
+        .product-details p { font-size: 0.9rem; color: #666; margin-bottom: 20px; font-weight: 300; height: 60px; overflow: hidden; }
+        .product-btn { 
+            display: inline-block; padding: 10px 25px; background: transparent; color: #333; border: 1px solid #ddd;
+            text-decoration: none; text-transform: uppercase; font-size: 0.8rem; font-weight: 700; transition: 0.3s; width: 100%; text-align: center;
+        }
+        .product-btn:hover { background: #333; color: white; border-color: #333; }
+
+        /* About Section (Text and Image Side-by-Side) */
+        .grid-about { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; text-align: left; }
+        .grid-about img { width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .grid-about .text-block { font-weight: 300; color: #666; font-size: 1rem; }
+        .grid-about .text-block strong { color: #333; font-weight: 700; }
+
+        /* Gallery */
+        .grid-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .gallery-item { border-radius: 8px; overflow: hidden; height: 250px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Footer */
+        footer { padding: 80px 40px; background: #e8e8e1; color: #555; font-weight: 300; font-size: 0.9rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        footer h4 { text-transform: uppercase; font-weight: 700; color: #333; margin-bottom: 20px; letter-spacing: 1px; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 10px; }
+        footer ul a { text-decoration: none; color: #555; transition: 0.3s; }
+        footer ul a:hover { color: #333; }
+        .footer-logo { font-size: 1.8rem; letter-spacing: 4px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; color: #333; }
+        .copyright { grid-column: 1 / -1; text-align: center; border-top: 1px solid #d8d8d1; padding-top: 40px; margin-top: 40px; color: #888; }
+        
+        @media (max-width: 900px) { footer, .grid-products, .grid-about, .grid-gallery { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { footer, nav ul, header .logo, .hero tagline, .grid-products, .grid-about, .grid-gallery, .gallery-item { grid-template-columns: 1fr; } nav ul { display: none; } header .logo { font-size: 2.5rem; } header tagline { font-size: 1.1rem; } .gallery-item { height: 200px; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo-nav">CarpaTea</a>
+        <ul>
+            <li><a href="#about">Про нас</a></li>
+            <li><a href="#products">Колекції</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="logo">CarpaTea</div>
+        <div class="tagline">Автентичні напої з серця українських Карпат</div>
+        <a href="#products" class="btn">Переглянути колекції</a>
+    </header>
+
+    <section id="about" class="section">
+        <h2>Наше Високогір'я</h2>
+        <div class="grid-about">
+            <img src="images/location.jpg" alt="Carpathian Mountains Location">
+            <div class="text-block">
+                <p><strong>CarpaTea</strong> — це результат любові до рідної землі та вікових традицій збору трав. Наш шлях починається там, де закінчуються дороги і панує недоторкана природа.</p>
+                <br>
+                <p>Ми не просто виробляємо чай; ми зберігаємо енергію Карпатських вершин у кожному листі, щоб ви могли відчути справжню силу природи, де б ви не були.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section" style="background: #fff;">
+        <h2>Колекції Напоїв</h2>
+        <p class="sub-title">Відкрийте для себе розмаїття смаків Карпатських зборів. Кожен купаж створений, щоб дарувати здоров'я та затишок.</p>
+        
+        <div class="grid-products">
+            <div class="product-card">
+                <img src="images/ivan-chai.png" alt="Ivan-Chai">
+                <div class="product-details">
+                    <h3>Іван-Чай</h3>
+                    <p>Традиційний ферментований напій. Сила Карпат, без кофеїну.</p>
+                    <a href="#" class="product-btn">Додати в кошик</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/berry-tea.png" alt="Berry Blend">
+                <div class="product-details">
+                    <h3>Ягідний Збір</h3>
+                    <p>Суміш сушених лісових ягід: суниця, чорниця, брусниця.</p>
+                    <a href="#" class="product-btn">Додати в кошик</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/herb-blend.png" alt="Herb Blend">
+                <div class="product-details">
+                    <h3>Трав'яний збір</h3>
+                    <p>М'ята, меліса та чебрець для ідеального початку дня.</p>
+                    <a href="#" class="product-btn">Додати в кошик</a>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn" style="border-color: #333; color: #333;">Переглянути всі</a>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2>Моменти Природи</h2>
+        <div class="grid-gallery">
+            <div class="gallery-item"><img src="images/gallery-1.png" alt="Gallery Image 1"></div>
+            <div class="gallery-item"><img src="images/gallery-2.png" alt="Gallery Image 2"></div>
+            <div class="gallery-item"><img src="images/gallery-3.png" alt="Gallery Image 3"></div>
+            <div class="gallery-item"><img src="images/location.jpg" alt="Gallery Image 4"></div> </div>
+    </section>
+
+    <footer id="contact">
+        <div>
+            <div class="footer-logo">CarpaTea</div>
+            <p>Смак і спокій Карпат.</p>
+        </div>
+        <div>
+            <h4>Навігація</h4>
+            <ul>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#products">Колекції</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li>вул. Незалежності 23</li>
+                <li>м. Косів</li>
+                <li>Івано-Франківська обл.</li>
+                <li>carpatea@mail.ua</li>
+            </ul>
+        </div>
+        <div>
+            <h4>Слідкуйте за нами</h4>
+            <ul>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Facebook</a></li>
+            </ul>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 CarpaTea. Всі права захищені.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
